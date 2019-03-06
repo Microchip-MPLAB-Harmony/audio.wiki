@@ -10,7 +10,7 @@ This distribution package contains a variety of audio-related firmware projects 
 
 Prior to using this demonstration, it is recommended to review the MPLAB Harmony Release Notes (`help_audio_rel_notes.pdf`) for any known issues. It is located in the [audio/doc](https://github.com/Microchip-MPLAB-Harmony/audio/tree/master/doc) folder.
 
-The sample demonstration projects are in the `audio/apps` folder. The Codec Driver is in the `audio/driver` folder. The Audio Template is in the `audio/templates` folder.
+The sample demonstration projects are in the [audio/apps](https://github.com/Microchip-MPLAB-Harmony/audio/tree/master/apps) folder. The Codec Driver is in the `audio/driver` folder. The Audio Template is in the `audio/templates` folder.
 
 ![](images/exclamation.jpg) **Important!** This repository only contains the files for the audio applications, drivers and templates.
 Although you can build the applications standalone from within this repository, you will not be able to run the MHC or regenerate the code without the other Harmony repositories.  Please refer to the MPLAB Harmony Release Notes in the [audio/doc](https://github.com/Microchip-MPLAB-Harmony/audio/tree/master/doc) for the other Harmony repositories required to work with this one.
