@@ -16,7 +16,7 @@ The sample demonstration projects are in the `audio/apps` folder. The Codec Driv
 Although you can build the applications standalone from within this repository, you will not be able to run the MHC or regenerate the code without the other Harmony repositories.  Please refer to the MPLAB Harmony Release Notes in the [audio/doc](https://github.com/Microchip-MPLAB-Harmony/audio/tree/master/doc) for the other Harmony repositories required to work with this one.
 
 ### Legal
-Please review the Software License Agreement (`mplab_harmony_license.txt`) prior to using MPLAB Harmony. It is the responsibility of the end-user to know and understand the software license agreement terms regarding the Microchip and third-party software that is provided in this installation. A copy of the agreement is available in the `audio/doc` folder of your MPLAB Harmony installation.
+Please review the Software License Agreement (`mplab_harmony_license.txt`) prior to using MPLAB Harmony. It is the responsibility of the end-user to know and understand the software license agreement terms regarding the Microchip and third-party software that is provided in this installation. A copy of the agreement is available in the [audio/doc](https://github.com/Microchip-MPLAB-Harmony/audio/tree/master/doc) folder of your MPLAB Harmony installation.
 
 ## Digital Audio Basics
 
