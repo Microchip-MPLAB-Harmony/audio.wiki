@@ -8,7 +8,7 @@ This Wiki provides a brief overview of audio and Harmony support for audio.
 
 This distribution package contains a variety of audio-related firmware projects that demonstrate the capabilities of the MPLAB Harmony audio offerings. Each project describes its hardware setup and requirements. This package also contains drivers for hardware codecs that can be connected to development boards, such as the WM8904 Codec Daughterboard.  Finally, it contains a BSP Audio Template that can be used to make configuring a new audio project a matter of just a few mouse clicks.
 
-Prior to using this demonstration, it is recommended to review the MPLAB Harmony Release Notes (`help_audio_rel_notes.pdf`) for any known issues. It is located in the audio/doc folder.
+Prior to using this demonstration, it is recommended to review the MPLAB Harmony Release Notes (`help_audio_rel_notes.pdf`) for any known issues. It is located in the [audio/doc](https://github.com/Microchip-MPLAB-Harmony/audio/tree/master/doc) folder.
 
 The sample demonstration projects are in the `audio/apps` folder. The Codec Driver is in the `audio/driver` folder. The Audio Template is in the `audio/templates` folder.
 
