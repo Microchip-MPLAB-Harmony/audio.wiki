@@ -12,6 +12,7 @@ The following hardware setup is supported:
 
 - [SAM E70 Xplained Ultra Evaluation Kit](https://www.microchip.com/developmenttools/ProductDetails/DM320113)
 - [PIC32 Audio Codec Daughter Card](https://www.microchip.com/DevelopmentTools/ProductDetails/ac328904)
+- Typical 3.5 mm stereo headphones (purchased separately)
 
 ### Getting Started
 
