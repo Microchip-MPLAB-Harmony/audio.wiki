@@ -1,12 +1,12 @@
 # Audio Quick Start Guide
 
-This Wiki provides a user a quick start guide for building their first audio project in Harmony 3.
+This Wiki provides a user a quick start guide for building their first I2S audio project in Harmony 3.
 
 ## Creating Your First Audio Application from Scratch
 
 ### Description
 
-This tutorial provides information on how to create an audio project using MPLAB Harmony 3.  To keep the application as simple as possible, no graphics or other UI are included.  It simply outputs a 1000 Hz sine wave over the I2S interface at 48,000 samples/sec that generates a 1 kHz sine tone.
+This tutorial provides information on how to create an audio project using [MPLAB Harmony 3](https://www.microchip.com/mplab/mplab-harmony).  To keep the application as simple as possible, no graphics or other UI are included.  It simply outputs a 1000 Hz sine wave over the I2S interface at 48,000 samples/sec that generates a 1 kHz sine tone.  The sine tone is generated internally using math functions (no audio inputs).
 
 The following hardware setup is supported:
 
