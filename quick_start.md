@@ -10,8 +10,8 @@ This tutorial provides information on how to create an audio project using MPLAB
 
 The following hardware setup is supported:
 
-- SAM E70 Xplained Ultra (XULT) board (microchipDIRECT part # DM320113)
-- PIC32 WM8904 Audio Codec Daughter Card (microchipDIRECT part # AC328904)
+- [SAM E70 Xplained Ultra Evaluation Kit](https://www.microchip.com/developmenttools/ProductDetails/DM320113)
+- [PIC32 Audio Codec Daughter Card](https://www.microchip.com/DevelopmentTools/ProductDetails/ac328904)
 
 ### Getting Started
 
