@@ -15,7 +15,7 @@ The following hardware setup is supported:
 
 ### Getting Started
 
-Before beginning this tutorial, ensure that the MPLAB X IDE is installed and necessary language tools as described in Getting Started With MPLAB Harmony. In addition, ensure that the MPLAB Harmony framework is installed on a local hard drive and that the correct version of MHC plug-in is installed within the MPLAB X IDE.
+Before beginning this tutorial, ensure that the [MPLAB X IDE](https://www.microchip.com/mplab/mplab-x-ide) is installed and necessary language tools as described in Getting Started With MPLAB Harmony. In addition, ensure that the MPLAB Harmony dependent repos are installed on a local hard drive and that the correct version of [MHC plug-in](https://github.com/Microchip-MPLAB-Harmony/mhc/wiki) is installed within the MPLAB X IDE. 
 
 Follow the tutorial found in MPLAB Harmony Core Library Help > Creating Your First Project to first learn about the basics of software development using MPLAB Harmony. Successfully completing the tutorial can serve as a confirmation of the software setup.
 
