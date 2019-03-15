@@ -8,15 +8,15 @@ This Wiki provides a brief overview of audio and Harmony support for audio.
 
 This repository contains a variety of audio-related firmware projects that demonstrate the capabilities of the [MPLAB Harmony 3](https://www.microchip.com/mplab/mplab-harmony) audio offerings. Each example application project describes its hardware setup, block diagram, requirements, hardware compatibility and operation.  Many of these applications can be used as the basis for fully featured products. They may contain integration with other technologies including USB, graphics or RTOS. This repository also contains drivers for hardware codecs that can be connected to development boards, such as the [WM8904 Codec Daughter Card](https://www.microchip.com/DevelopmentTools/ProductDetails/ac328904).  Finally, it contains BSP Audio Templates that can be used to make configuring a new audio project a matter of just a few mouse clicks.
 
-Prior to using this demonstration, it is recommended to review the MPLAB Harmony Release Notes (`help_audio_rel_notes.pdf`) for any known issues. It is located in the [audio/doc](https://github.com/Microchip-MPLAB-Harmony/audio/tree/master/doc) folder.
+Prior to using this demonstration, it is recommended to review the MPLAB Harmony Release Notes (`release_notes.md`) for any known issues. It is located in the [audio](https://github.com/Microchip-MPLAB-Harmony/audio/tree/master) folder.
 
 The sample demonstration projects are in the [audio/apps](https://github.com/Microchip-MPLAB-Harmony/audio/tree/master/apps) folder. The external audio codec drivers are found in the [audio/driver](https://github.com/Microchip-MPLAB-Harmony/audio/tree/master/driver/) folder. Templates for Python functions to enable building quick applications are found in the [audio/templates](https://github.com/Microchip-MPLAB-Harmony/audio/tree/master/templates/) folder.
 
 ![](images/exclamation.jpg) **Important!** This repository only contains the files for the audio applications, drivers and templates.
-Although you can build the applications standalone from within this repository, you will not be able to run the MHC or regenerate the code without the other Harmony repositories.  Please refer to the MPLAB Harmony Release Notes in the [audio/doc](https://github.com/Microchip-MPLAB-Harmony/audio/tree/master/doc) for the other Harmony repositories required to work with this one.
+Although you can build the applications standalone from within this repository, you will not be able to run the MHC or regenerate the code without the other Harmony repositories.  Please refer to the MPLAB Harmony Release Notes in the [audio/doc](https://github.com/Microchip-MPLAB-Harmony/audio/tree/master) for the other Harmony repositories required to work with this one.
 
 ### Legal
-Please review the Software License Agreement (`mplab_harmony_license.txt`) prior to using MPLAB Harmony. It is the responsibility of the end-user to know and understand the software license agreement terms regarding the Microchip and third-party software that is provided in this installation. A copy of the agreement is available in the [audio/doc](https://github.com/Microchip-MPLAB-Harmony/audio/tree/master/doc) folder of your MPLAB Harmony installation.
+Please review the Software License Agreement (`mplab_harmony_license.txt`) prior to using MPLAB Harmony. It is the responsibility of the end-user to know and understand the software license agreement terms regarding the Microchip and third-party software that is provided in this installation. A copy of the agreement is available in the [audio](https://github.com/Microchip-MPLAB-Harmony/audio/tree/master) folder of your MPLAB Harmony installation.
 
 ## Digital Audio Basics
 
