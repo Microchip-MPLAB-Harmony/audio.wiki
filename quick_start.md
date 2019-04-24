@@ -6,21 +6,38 @@ This Wiki provides a user a quick start guide for building their first I2S audio
 
 ### Description
 
-This tutorial provides information on how to create an audio project using [MPLAB Harmony 3](https://www.microchip.com/mplab/mplab-harmony).  To keep the application as simple as possible, no graphics or other UI are included.  It simply outputs a 1000 Hz sine wave over the I2S interface at 48,000 samples/sec that generates a 1 kHz sine tone.  The sine tone is generated internally using math functions (no audio inputs).
+This tutorial provides information on how to create an audio project using [MPLAB Harmony 3](https://www.microchip.com/mplab/mplab-harmony) and the
+[SAM E70 Xplained Ultra board](https://www.microchip.com/developmenttools/ProductDetails/DM320113). It starts with a blank MPLAB® project and finishes with an audio application that is a subset of the audio_tone application.
 
-The following hardware setup is supported:
+To keep the application as simple as possible, no graphics or other UI are included.  It simply outputs a 1000 Hz sine wave over the I2S interface at 48,000 samples/sec.  The sine tone is generated internally using math functions (no audio inputs).
 
-- [SAM E70 Xplained Ultra Evaluation Kit](https://www.microchip.com/developmenttools/ProductDetails/DM320113)
-- [PIC32 Audio Codec Daughter Card](https://www.microchip.com/DevelopmentTools/ProductDetails/ac328904)
+The instructions in this tutorial assume that you have already installed following software:
+
+* [MPLAB® X Integrated Development Environment](https://www.microchip.com/mplab/mplab-x-ide) v5.15 or later
+* [MPLAB® XC32/32++ C Compiler](https://www.microchip.com/mplab/compilers) v2.20 or later
+* [MPLAB® Harmony 3 Configurator](https://github.com/Microchip-MPLAB-Harmony/mhc/wiki)
+
+The instructions also assume that you have acquired following hardware:
+
+- [SAM E70 Xplained Ultra Evaluation Kit -- microchipDIRECT # DM320113](https://www.microchip.com/developmenttools/ProductDetails/DM320113)
+- [PIC32 Audio Codec Daughter Card -- microchipDIRECT # ac328904](https://www.microchip.com/DevelopmentTools/ProductDetails/ac328904)
 - Typical 3.5 mm stereo headphones (purchased separately)
 
 ### Getting Started
 
-Before beginning this tutorial, ensure that the [MPLAB X IDE](https://www.microchip.com/mplab/mplab-x-ide) is installed and necessary language tools as described in Getting Started With MPLAB Harmony. In addition, ensure that the MPLAB Harmony dependent repos are installed on a local hard drive and that the correct version of [MHC plug-in](https://github.com/Microchip-MPLAB-Harmony/mhc/wiki) is installed within the MPLAB X IDE. 
+To get started with this tutorial, you should:
 
-Follow the tutorial found in MPLAB Harmony Core Library Help > Creating Your First Project to first learn about the basics of software development using MPLAB Harmony. Successfully completing the tutorial can serve as a confirmation of the software setup.
+1. Install MHC.
+2. Configure hardware.
+3. Run MPLABX.
 
-### Configuring the Hardware
+#### Install MHC
+
+To install MHC, follow the [Harmony V3 MHC installation guide](https://github.com/Microchip-MPLAB-Harmony/mhc/wiki).
+
+In addition, ensure that the MPLAB Harmony dependent repos are installed on a local hard drive and that the correct version of [MHC plug-in](https://github.com/Microchip-MPLAB-Harmony/mhc/wiki) is installed within the MPLAB X IDE. 
+
+#### Configuring the Hardware
 
 **SAM E70 Xplained Ultra board**
 
@@ -36,74 +53,73 @@ Make sure the jumpers on headers J6-J9 are positioned as shown (towards the fron
 
 #### Creating a New Project
 
-1. Launch the MPLAB X IDE. From the File pull-down menu, select New Project. (This will bring up the New Project dialog window.)
+1. **Launch the MPLAB X IDE**. From the File pull-down menu, select **New Project**. This will display the New Project dialog window. 
 
     ![](images/mplab_new_project.jpg) 
 
-2. On the New Project dialog window, be sure the project type is 32-bit MPLAB Harmony Project, then hit the Next > button.
+2. **Choose Project.**  In Categories: window, Click **Microchip Embedded**.  In the Projects window, Click **32-bit MPLAB Harmony Project**.  Click **Next**. 
 
-    ![](images/mplab_new_project2.jpg)  
+    ![](images/cnga_new_project_dialog.png)
 
-3. In the New Project dialog window, be sure the Harmony Path is pointing to the MPLAB Harmony framework installation.
+    ![](images/Important%20Star.png) If **32-bit MPLAB Harmony Project** is not visible repeat software installation steps **Install MHC** above.
 
-    The New Project dialog should show the following:
+3. **Framework Selection.**  Set **Framework Path:** to your Harmony v3 root installation directory. This path is not set by default. You must enter the path used at installation. Select **Convert to Relative Path for Configuration**.  Click **Next**.
 
-    ![](images/mplab_new_project3.jpg) 
+    ![](images/Important%20Star.png) The Launch Framework Downloader button is used to download or configure a local framework. Because you have already installed H3, this button click is not required.
 
-    Hit the **Next >** button
+    ![](images/cnga_new_project_dialog2.png)
 
-4. For the project name, type in MyAudioProject or some other name. 
+4. **Project Settings.** The **Location:** field is set by default, it is not recommended to change this setting for this tutorial.  Set **Folder:** field to `sam_e70`. This will be the name of the MPLAB X project folder configured for SAM E70. Set **Name:** field to `new_app`. This will be the name of your application displayed in MPLAB X. Click **Next**.
 
-    ![](images/mplab_new_project_audio4.jpg)
+    ![](images/cnga_new_project_dialog3.png)
 
-    Hit the **Next >** button
+5. **Configuration Settings.** Set **Name:** field to `sam_e70`. This will create a sam_e70 folder for configuration settings.  Select for **Device Family:** drop down, `ATSAM`. Select for **Device Filter:** `same70`. Select for **Target Device:** drop down, `ATSAME70Q21B`. Click **Finish**.
 
+    ![](images/Important%20Star.png) **The selection of Target Device `ATSAME70Q21B` is required.** The device name will enable the listing of the supported BSP specific for this board later in this tutorial.
 
-5. For the SAM E70 Xplained Ultra board, select the ATSAME70Q21B as the target device. 
+    ![](images/cnga_new_project_dialog4.png)
 
-    ![](images/mplab_new_project_audio5.jpg) 
- 
-    Select **Finish** when done.
+    When **Finish** is clicked, the following message may be displayed while the configuration database setup dialog is loaded.
 
-6. In the MPLAB Harmony Launcher dialog window select the Launch Path that corresponds to the Harmony installation to be used. In the example below, both MPLAB X IDE’s default configuration and the project’s path point to the same MPLAB Harmony installation:
+    ![](images/cnga_launching_configurator.png)
 
-    ![](images/mplab_launcher.jpg) 
+6. **Configuration Database Setup.**  Select the following packages to load into the project:  `audio`, `core`, and `bsp`.  Deselect all other packages except `csp`.  Click **Launch**.
 
-    then select the **Launch** button.
+    ![](images/cnga_config_db_setup.png)
 
-7. When the “Configuration Database Setup” dialog window appears, make sure **audio**, **bsp**, **core** and **csp** are selected: 
+7. **Launching MPLAB Harmony Configurator**. The following message will be displayed while the project is loaded into MPLAB X.
 
-    ![](images/mplab_launcher_audio2.jpg)
+    ![](images/cnga_launching_configurator.png)
 
-    then select the **Launch** button.  MHC’s component graph should appear: 
+8. **Initial Project Graph**. The following will be initally displayed after a project is loaded into MPLAB X.
 
-    ![](images/mhc_graph_default.jpg) 
+    ![](images/cnga_project_graph1.png)
 
-8. In the MHC’s Available Components panel drag and drop the SAM E70 Xplained Ultra BSP onto the project’s Component Graph
+9. **Available Components BSP.**  Expand **Board Support Packages (BSPs)**. Double-click **SAM E70 Xplained Ultra BSP** component.
 
-    ![](images/mhc_graph_bsp.jpg)  
+    ![](images/cnga_available_components1.png)
 
-9. In Available Components, under *Audio>Templates*, double-click on the desired codec, e.g. WM8904. Answer Yes to all questions except for the one regarding FreeRTOS; answer No to that one.
+10. **Select audio template.** In Available Components, under *Audio>Templates*, double-click on the desired codec, e.g. WM8904. Answer Yes to all questions except for the one regarding FreeRTOS; answer No to that one.
 	
-	Besides instantiating all the necessary components (drivers and PLIBs), picking a base BSP plus an audio template also configures all the pins for that board needed by the application.
+	Besides instantiating all the necessary components (drivers and PLIBs), picking a base BSP plus an audio template also configures all the pins rfor that board needed by the application.
 
 	The result will be a project graph that looks like this, after rearranging the boxes,
  
     ![](images/mhc_graph_audio.jpg) 
 
-10.	In the menu bar, select *Tools>Clock Configuration*.  In the Clock Diagram that pops up, set MOSCEL to Main Crystal, check the Bypass checkbox, and uncheck the RC Crystal Oscillator and Main Crystal Oscillator boxes, to make use the 12 MHz resonator on the board:
+11.	**Configure main clock.** In the menu bar, select *Tools>Clock Configuration*.  In the Clock Diagram that pops up, set MOSCEL to Main Crystal, check the Bypass checkbox, and uncheck the RC Crystal Oscillator and Main Crystal Oscillator boxes, to make use the 12 MHz resonator on the board:
 
     ![](images/mhc_e70_clock.jpg) 
 
-11.	Also in the Clock Diagram, in the PCK2 tab of the Programmable Clock Controller section, check the On checkbox, and set CSS to MAINCLK (12 MHz).
+12.	**Configure PCK2 clock.** Also in the Clock Diagram, in the PCK2 tab of the Programmable Clock Controller section, check the On checkbox, and set CSS to MAINCLK (12 MHz).
 
     ![](images/mhc_e70_clock2.jpg)  
 
-12.	Then check the SSC checkbox in the Peripheral Clock Controller section.
+13.	**Configure peripheral clocks.** Then check the SSC checkbox in the Peripheral Clock Controller section.
 
     ![](images/mhc_e70_clock3.jpg)
  
-13.	Click on the Code button.
+14.	**Generate code.** Click on the Code button.
 
     ![](images/mhc_code.jpg)  
 
@@ -117,7 +133,7 @@ Make sure the jumpers on headers J6-J9 are positioned as shown (towards the fron
 
     This completes the MHC configuration.  The final step is to create the application code.  Return to the MPLAB X GUI screen.
 
-14. Right-click on the Project Name and select Properties.
+15. **Select compiler and debugger.** Right-click on the Project Name and select Properties.
 
     ![](images/mplab_properties_audio.jpg) 
 
@@ -125,7 +141,7 @@ Make sure the jumpers on headers J6-J9 are positioned as shown (towards the fron
 
     ![](images/mplab_properties_audio2.jpg)  
 
-15. Click on the Clean and Build Project button.
+16. **Build project.** Click on the Clean and Build Project button.
  
     You should get a BUILD SUCCESSFUL message (if not, go back and click on the Code button again).
 
