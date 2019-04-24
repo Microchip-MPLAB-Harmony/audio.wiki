@@ -61,11 +61,11 @@ Make sure the jumpers on headers J6-J9 are positioned as shown (towards the fron
 
     ![](images/cnga_new_project_dialog.png)
 
-    ![](images/Important%20Star.png) If **32-bit MPLAB Harmony Project** is not visible repeat software installation steps **Install MHC** above.
+    ![](images/exclamation.jpg) If **32-bit MPLAB Harmony Project** is not visible repeat software installation steps **Install MHC** above.
 
 3. **Framework Selection.**  Set **Framework Path:** to your Harmony v3 root installation directory. This path is not set by default. You must enter the path used at installation. Select **Convert to Relative Path for Configuration**.  Click **Next**.
 
-    ![](images/Important%20Star.png) The Launch Framework Downloader button is used to download or configure a local framework. Because you have already installed H3, this button click is not required.
+    ![](images/exclamation.jpg) The Launch Framework Downloader button is used to download or configure a local framework. Because you have already installed H3, this button click is not required.
 
     ![](images/cnga_new_project_dialog2.png)
 
@@ -75,7 +75,7 @@ Make sure the jumpers on headers J6-J9 are positioned as shown (towards the fron
 
 5. **Configuration Settings.** Set **Name:** field to `sam_e70`. This will create a sam_e70 folder for configuration settings.  Select for **Device Family:** drop down, `ATSAM`. Select for **Device Filter:** `same70`. Select for **Target Device:** drop down, `ATSAME70Q21B`. Click **Finish**.
 
-    ![](images/Important%20Star.png) **The selection of Target Device `ATSAME70Q21B` is required.** The device name will enable the listing of the supported BSP specific for this board later in this tutorial.
+    ![](images/exclamation.jpg) **The selection of Target Device `ATSAME70Q21B` is required.** The device name will enable the listing of the supported BSP specific for this board later in this tutorial.
 
     ![](images/cnga_new_project_dialog4.png)
 
