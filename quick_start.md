@@ -87,7 +87,7 @@ Make sure the jumpers on headers J6-J9 are positioned as shown (towards the fron
 
     ![](images/cnga_config_db_setup.png)
 
-7. **Launching MPLAB Harmony Configurator**. The following message will be displayed while the project is loaded into MPLAB X.
+7. **Launching MPLAB Harmony Configurator (MHC)**. The following message will be displayed while the project is loaded into MPLAB X.
 
     ![](images/cnga_launching_configurator.png)
 
@@ -99,7 +99,7 @@ Make sure the jumpers on headers J6-J9 are positioned as shown (towards the fron
 
     ![](images/cnga_available_components1.png)
 
-10. **Select audio template.** In Available Components, under *Audio>Templates*, double-click on the desired codec, e.g. WM8904. Answer Yes to all questions except for the one regarding FreeRTOS; answer No to that one.
+10. **Select audio template.** In Available Components, under *Audio>Templates*, double-click on the desired codec, e.g. WM8904. Answer Yes to all questions except  the second one regarding FreeRTOS; answer No to that one.
 	
 	Besides instantiating all the necessary components (drivers and PLIBs), picking a base BSP plus an audio template also configures all the pins rfor that board needed by the application.
 
@@ -131,9 +131,17 @@ Make sure the jumpers on headers J6-J9 are positioned as shown (towards the fron
  
     ![](images/mhc_code3.jpg)  
 
-    This completes the MHC configuration.  The final step is to create the application code.  Return to the MPLAB X GUI screen.
+    This completes the MHC configuration.  The final step is to create the application code.  Exit MHC and return to the MPLAB X GUI screen by clicking on the X in the top-right corner of the window. You will be prompted:
 
-15. **Select compiler and debugger.** Right-click on the Project Name and select Properties.
+    ![](images/save_config.png)
+
+	Click on **Yes**.  Then you will see the dialog:
+
+    ![](images/save_config2.png)
+
+    Click **Save** to save as default.xml.
+
+15. **Select compiler and debugger.** Back in MPLAB X, right-click on the Project Name and select Properties.
 
     ![](images/mplab_properties_audio.jpg) 
 
@@ -147,11 +155,13 @@ Make sure the jumpers on headers J6-J9 are positioned as shown (towards the fron
 
 ### Adding code
 
-Under MyAudioProject, expand Header Files, and open `app.h`.  Under Included Files, at around line 35, add:
+Under **new_app**, expand Header Files, and open `app.h`.  Under Included Files, at around line 35, add the following line, which brings in the include files for all of the drivers and PLIBs (peripheral libraries) that were generated for your project earlier:
 
      #include "definitions.h" 
 
-In the Type Definitions section, around line 51, add the following lines:
+In the Type Definitions section, around line 51, add the following lines.  The first of the two #defines specifies the number of audio samples that will be generated at a time.  At the default rate of 48,000 samples/second (DVD quality), this represents 200 ms of audio (48000/9600).  The second #define specifies the frequency that will be generated.  Each cycle will therefore consist of 48 samples (48000/1000) and be 1 ms long.  Each buffer will contain 200 cycles.
+
+The structure defines one sample, consisting of 16-bit data for the left channel, and 16-bit data for the right channel. 
 
     #define MAX_AUDIO_NUM_SAMPLES   9600    // number of samples in buffer   
     #define FREQUENCY               1000    // 1 kHz
@@ -166,7 +176,7 @@ In the Type Definitions section, around line 51, add the following lines:
 	
 	} DRV_I2S_DATA16;
 
-Under Application States, around line 75, changes the `APP_STATES` enum to:
+Under Application States, around line 75, changes the `APP_STATES` enum as shown.  The application is implemented as a state machine, and this enum lists all of the states:
 
 	typedef enum
 	{
@@ -177,7 +187,7 @@ Under Application States, around line 75, changes the `APP_STATES` enum to:
 	    APP_STATE_CODEC_WAIT_FOR_BUFFER_COMPLETE,                 
 	} APP_STATES;
 
-Under application data, around line 97, add the following struct:
+Under application data, around line 98, add the following struct, which defines the data associated with the codec (in this example, the WM8904):
 
 	typedef struct
 	{
@@ -190,7 +200,7 @@ Under application data, around line 97, add the following struct:
 	    size_t bufferSize1, bufferSize2;
 	} AUDIO_CODEC_DATA;
 
-And changes the `APP_DATA` struct to:
+And change the `APP_DATA` struct as follows, adding variables specifically needed by our application:
 
 	typedef struct
 	{
@@ -202,11 +212,12 @@ And changes the `APP_DATA` struct to:
 	    AUDIO_CODEC_DATA codecData;      
 	} APP_DATA;
 
-Under MyAudioProject, expand Source Files, and open `app.c`.  In the Included Files section, around line 31, add the following line:
+Under **new_app**, expand Source Files, and open the application's main source file, `app.c`.  In the Included Files section, around line 31, add the following line:
 
 	#include <math.h>   // for sin & M_PI
 
-In the Global Data Definitions section, around line 56, add the lines:
+In the Global Data Definitions section, around line 56, add the lines which define the two audio buffers.  Each consists of `MAX_AUDIO_NUM_SAMPLES` (9600) number of 
+the 32-bit `DRV_I2S_DATA16` structure defined earlier.  The two buffers are used in a "ping-pong" fashion; while one is being transferred to the codec via DMA, the other is being filled up again for the next 200 ms burst of audio.
 
     // audio buffers
     DRV_I2S_DATA16 __attribute__ ((aligned (32))) 
@@ -214,9 +225,7 @@ In the Global Data Definitions section, around line 56, add the lines:
     DRV_I2S_DATA16 __attribute__ ((aligned (32))) 
         App_Tone_Lookup_Table_tone2[MAX_AUDIO_NUM_SAMPLES];
 
-which define the two audio buffers which we will use in a ping-pong fashion, back and forth, each containing up to 9600 samples.
-
-In the Application Callback Functions, around line 70, add the lines:
+In the Application Callback Functions, around line 71, add the lines to define a callback function, which is executed when the DMA has just finished transferring one buffer to the codec.  It simply changes the state of the app so that a new buffer will be sent to the DMA:
 
 	void _codecTxBufferComplete()
 	{
@@ -224,10 +233,14 @@ In the Application Callback Functions, around line 70, add the lines:
 	    appData.state = APP_STATE_CODEC_ADD_BUFFER;
 	}
 
-In the Application Local Functions section, around line 86, add the following function:
+In the Application Local Functions section, around line 86, add the following function, which is used to fill one of the audio buffers to with audio samples.
 
-	uint32_t _sineTableInit(DRV_I2S_DATA16* buffer, uint32_t frequency,
-	    uint32_t sampleRate)
+`_sineTableInit` divides the `sampleRate` (e.g. 48,000) by the `frequency` (e.g. 1000) to get the number of samples for one cycle (e.g. 48). It then divides this result into the array size `maxBufferSize` to determine how many cycles can fit into the buffer (e.g. 200).
+
+For each cycle, it calculates the angular displacement in radians for each sample, and then calls the sin function in the C math library to generate a signed value for the buffer.  When done, the function returns the size of the filled-in buffer in bytes, since if the frequency was changed, or the sampling rate, the calculated number of cycles might not completely fill the buffer.
+
+	uint32_t _sineTableInit(DRV_I2S_DATA16* buffer, uint32_t maxBufferSize,
+		uint32_t frequency, uint32_t sampleRate)
 	{
 	    uint32_t i,j,k, maxNumCycles;
 	    uint32_t numSamplesPerCycle;
@@ -237,7 +250,7 @@ In the Application Local Functions section, around line 86, add the following fu
 	    numSamplesPerCycle = sampleRate / frequency;
 	    
 	    // max # of cycles we can fit in buffer
-	    maxNumCycles = MAX_AUDIO_NUM_SAMPLES / numSamplesPerCycle; 
+	    maxNumCycles = maxBufferSize / numSamplesPerCycle; 
 	    
 	    k = 0;
 	    for (j=0; j < maxNumCycles; j++)
@@ -257,7 +270,7 @@ In the Application Local Functions section, around line 86, add the following fu
 	    return sizeof(DRV_I2S_DATA16)*k;    // return size of filled-in buffer   
 	}
 
-In the Application Initialization and State Machine Functions, around line 123, add the following function:
+In the Application Initialization and State Machine Functions, around line 123, add the following function, which initializes the `codecData` struct:
 
 	void _audioCodecInitialize (AUDIO_CODEC_DATA* codecData)
 	{
@@ -271,7 +284,7 @@ In the Application Initialization and State Machine Functions, around line 123, 
 	    codecData->bufferSize2 = 0;
 	}
 
-At around line 143, change the `APP_Initialize` function to:
+At around line 143, change the `APP_Initialize` function as follows, to add initialization of additional variables used in this app and also to call the function to initialize the codec variables:
 
 	void APP_Initialize ( void )
 	{
@@ -287,7 +300,17 @@ At around line 143, change the `APP_Initialize` function to:
 	    appData.pingPong = 1;   
 	}
 
-At around line 163, replace the `APP_Tasks` function with the following:
+At around line 166, replace the `APP_Tasks` function with the following lines.  This is the heart of the application, and consists of a state machine.  The codec driver is also implemented as separate state machine running in parallel.
+
+The states perform the following functions:
+
+`APP_STATE_CODEC_OPEN`: Wait until the codec has finished initializing, and then call the codec's `Open` function.  Assuming it returns a valid handle, call a function to get the codec's sample rate (e.g. 48,000) which will be later passed to the routine to generate the audio samples.  Then advance to the next state.
+
+`APP_STATE_CODEC_SET_BUFFER_HANDLER`: Call a routine to tell the codec driver the name of our call back function, `_codecTxBufferComplete`, which gets called when a DMA transfer has completed.  Then fill the first buffer with sine wave data by calling `_sineTableInit`, passing it the name of the buffer, maximum buffer size, frequency, and sample rate. The `pingPong` member variable is set to 1 to indicate the first buffer is to be processed.  Then advance to the next state.
+
+`APP_STATE_CODEC_ADD_BUFFER`: Call the codec's `BufferAddWrite` routine to add the just-filled buffer to the DMA queue, to be transferred to the codec.  Assuming the handle passed back is valid, `_sineTableInit` is immediately called again, to fill data for the second buffer while the first DMA transfer is taking place, so that when the DMA has finished, it will be ready to be sent right away.  Then the `pingPong` variable is set to 2 to indicate that is the next buffer to be processed.  Then advance to the next state.
+
+`APP_STATE_CODEC_WAIT_FOR_BUFFER_COMPLETE`: The application waits here while the DMA transfer is being completed.  When done, the call back routine `_codecTxBufferComplete` will be called, which changes the state back to `APP_STATE_CODEC_ADD_BUFFER`.  Since `pingPong` is now set to 2, the second buffer will be sent to the DMA, the first buffer will be filled again, and the `pingPong` variable is set back to 1.  This cycle just continues. 
 
 	void APP_Tasks ( void )
 	{       
@@ -327,7 +350,8 @@ At around line 163, replace the `APP_Tasks` function with the following:
 	            // Initialize the first buffer with sine wave data
 	            appData.codecData.bufferSize1 = _sineTableInit(
 	                (DRV_I2S_DATA16*)appData.codecData.txbufferObject1,
-	                appData.frequency, appData.sampleRate);
+	                MAX_AUDIO_NUM_SAMPLES, appData.frequency,
+					appData.sampleRate);
 	                        
 	            appData.pingPong = 1;   // indicate buffer 1 to be used first 
 	    
@@ -353,7 +377,8 @@ At around line 163, replace the `APP_Tasks` function with the following:
 	                    // so fill in buffer 2 for next time
 	                    appData.codecData.bufferSize2 = _sineTableInit(
 	                        (DRV_I2S_DATA16*)appData.codecData.txbufferObject2,
-	                        appData.frequency, appData.sampleRate);
+	                        MAX_AUDIO_NUM_SAMPLES, appData.frequency,
+							appData.sampleRate);
 	
 	                    appData.pingPong = 2;		// switch to second buffer
 	                    appData.state = APP_STATE_CODEC_WAIT_FOR_BUFFER_COMPLETE;
@@ -374,7 +399,8 @@ At around line 163, replace the `APP_Tasks` function with the following:
 	                    // so fill in buffer 1 for next time
 	                    appData.codecData.bufferSize1 = _sineTableInit(
 	                        (DRV_I2S_DATA16*)appData.codecData.txbufferObject1,
-	                        appData.frequency, appData.sampleRate);
+	                        MAX_AUDIO_NUM_SAMPLES, appData.frequency,
+							appData.sampleRate);
 	             
 	                    appData.pingPong = 1;		// back to first buffer
 	                    appData.state = APP_STATE_CODEC_WAIT_FOR_BUFFER_COMPLETE;
@@ -397,29 +423,24 @@ At around line 163, replace the `APP_Tasks` function with the following:
 	    }
 	}
 
-Discussion
+After making modifications as instructed above, click on the ![](images/makeandprogram.png) icon to build the code, program the SAM E70 microcontroller and then run it.
 
-We want to output a 1 kHz sine wave audio tone at 48,000 samples/sec, using 16-bit quantization, or 48 samples per millisecond.  A struct `DRV_I2S_DATA16` is created with two 16-bit members, one for each channel (left/right) of the audio stream.  Two tables are then declared, `App_Tone_Lookup_Table_tone1` and `2` each with 9600 of these structs, enough to hold 200 ms of audio.
+If you have a pair of headphones connected to the WM8904 module's HP OUT jack, you should hear a 1000 Hz tone.  If you connect an oscilloscope probe to the same output, you should see a sine wave like this:
 
-These two buffers are then used, back and forth (ping-pong fashion) to output the tone.  The first buffer is filled initially, and then while that is being output via DMA (without the CPU being directly involved), the processor can fill up the second one.
+![](images/1kHz.png)  
+
+
+**Discussion**
 
 The application starts off by calling `SYS_Initialize` in the file initialization.c, to initialize the various peripherals that were selected in MHC (clocks, timer, I2C, I2S, audio codec, etc.).  Near the end of that routine, the application initialization routine `APP_Initialize` is called, where a number of variables are initialized in the structures `appData` and `appData.codecData`.
 
 After initialization, control passes into the routine `SYS_Tasks` in tasks.c, which is just a tight while loop calling either the task routine for the code (e.g. `DRV_WM8904_Tasks`) or the one for the application (`APP_Tasks`).  Both are implemented as state machines.
 
-The initial state in `APP_Tasks` is `APP_STATE_CODEC_OPEN`, where it waits until the codec reports that its initialization is complete.  Once the driver is ready, it is opened via a call to `DRV_CODEC_Open` with an intention to write (`DRV_IO_INTENT_WRITE`).  If the open call is successful, the application queries the codec driver to get the sampling rate setup in MHC and saves it away.
-
-The application state machine then advances to the state `APP_STATE_CODEC_SET_BUFFER_HANDLER`, where it registers the DMA callback by calling the routine `DRV_CODEC_BufferEventHandlerSet` with the name of the callback function `_codecTxBufferComplete`.  The first buffer is then filled by calling the function `_sineTableInit`.  It divides the sampling rate (e.g. 48,000) by the frequency (e.g. 1000) to get the number of samples for one cycle (e.g. 48).   It then divides this result into the array size `MAX_AUDIO_NUM_SAMPLE` to determine how many cycles can fit into the buffer (e.g. 200).
-
-For each cycle, `_sineTableInit` calculates the angular displacement in radians for each sample, and then calls the sin function in the C math library to generate a singed value for the buffer.  When done, the function returns the size of the filled-in buffer in bytes, since if the frequency was changed, or the sampling rate, the calculated number of cycles might not completely fill the buffer.
-
-The state machine then advances to the state `APP_STATE_CODEC_ADD_BUFFER`, where it makes a call to the routine `DRV_CODEC_BufferAddWrite`, passing the address of the first buffer along with its size, among other parameters.  This initiates a DMA function, transferring the contents of the buffer to the I2S peripheral without processor intervention.  After a successful return from the `BufferAddWrite` routine, the app calls the function `_sineTableInit` again, this time passing the address of the second buffer, the desired frequency and sampling rate.  On return, the next state executed is `APP_STATE_CODEC_WAIT_FOR_BUFFER_COMPLETE`, which is a dummy state (no code) where the state machine waits for the DMA transfer to finish.
-
-When the DMA transfer is finished, the registered callback function `_codecTxBufferComplete` is executed, which tells the state machine it is time to transfer the second buffer to the I2S peripheral. By changing the state back to `APP_STATE_CODEC_ADD_BUFFER`.  After initiating DMA transfer of the second buffer, it fills up the first buffer again.  This cycle just continues.
-
 Since the same tone is always being output, one could get away with using just one buffer, filling it up initially just once, and keep transferring the same contents over and over via DMA.  However with real applications this is seldom the case; rather the audio keeps changing since it will either be coming off of a live source (e.g. microphone), or internal (flash) or external (SD card or USB) storage, in which case during each DMA transfer period the next buffer to be output is being refreshed with new data.
 
-So the ping-pong buffer case is a better model to start with in most cases.  If one cannot guarantee how fast audio might be arriving, such as when it comes in via USB from a PC, then sometimes it is necessary to have even more buffers, arranged in a circular fashion, with a pointer to the buffer being filled, and another to the buffer being output.
+So the ping-pong buffer case is a better model to start with in most cases.  If one cannot guarantee how fast audio might be arriving, such as when it comes in via USB from a PC, then sometimes it is necessary to have even more buffers arranged in a circular fashion, with a pointer to the buffer being filled, and another to the buffer being output.
+
+A somewhat more elaborate version of this application is provided the in Harmony 3 audio repo as the audio_tone demonstration, which allows both the frequency and volume of the tone to be changed via a user pushbutton.
 
 
 
