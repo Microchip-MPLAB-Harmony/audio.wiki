@@ -7,7 +7,7 @@ This Wiki provides a user a quick start guide for building their first audio dec
 ### Description
 
 This tutorial provides information on how to create an audio decoder project using  [MPLAB Harmony 3](https://www.microchip.com/mplab/mplab-harmony) and the
-[SAM E70 Xplained Ultra board](https://www.microchip.com/developmenttools/ProductDetails/DM320113).  It starts with a blank MPLAB® project and finishes with an audio decoder capable of playback of a WAV encoded file located on a USB flash drive.
+[SAM E70 Xplained Ultra board](https://www.microchip.com/developmenttools/ProductDetails/DM320113).  It starts with a blank MPLAB® project and finishes with an audio decoder capable of playback of a WAV encoded file located on a USB flash drive, very similar to the audio_player_basic app in the [audio repo](https://github.com/Microchip-MPLAB-Harmony/audio/tree/master/apps).
 
 To keep the application as simple as possible, no graphics or other program controls are included.  It simply reads the statically specified file from the USB flash drive, sets up the codec sample rate, and outputs the data from the WAV file over the I2S interface at the sample rate specified in the WAV file.  The WAV file for this project will be created externally as dual channel, 16 bit data, at 16,000 Hz sample rate and will say “Hello World”.  See the Appendix "**Creating a WAV File**" for instructions on how to create this file.
 
@@ -91,7 +91,7 @@ Make sure the jumpers on headers J6-J9 are positioned as shown (closest to the h
 
     ![](images/cnga_launching_configurator.png)
 
-8. **Initial Project Graph**. The following will be initally displayed after a project is loaded into MPLAB X.
+8. **Initial Project Graph**. The following will be initially displayed after a project is loaded into MPLAB X.
 
     ![](images/cnga_project_graph1.png)
 
@@ -101,7 +101,7 @@ Make sure the jumpers on headers J6-J9 are positioned as shown (closest to the h
 
 10. **Select audio template.** In Available Components, under *Audio>Templates*, double-click on the desired codec, e.g. WM8904. Answer Yes to all questions except  the second one regarding FreeRTOS; answer No to that one.
 	
-	Besides instantiating all the necessary components (drivers and PLIBs), picking a base BSP plus an audio template also configures all the pins rfor that board needed by the application.
+	Besides instantiating all the necessary components (drivers and PLIBs), picking a base BSP plus an audio template also configures all the pins for that board needed by the application.
 
 	The result will be a project graph that looks like this, after rearranging the boxes,
  
@@ -399,7 +399,7 @@ The states perform the following functions:
 	            SYS_STATUS status = DRV_CODEC_Status(sysObjdrvCodec0);
 	            if (SYS_STATUS_READY == status)
 	            {
-	                // This means the driver can now be be opened.
+	                // This means the driver can now be opened.
 	                // a client opens the driver object to get an Handle
 	                appData.codecData.handle = DRV_CODEC_Open(DRV_CODEC_INDEX_0, 
 	                    DRV_IO_INTENT_WRITE | DRV_IO_INTENT_EXCLUSIVE);       
@@ -593,6 +593,8 @@ The states perform the following functions:
 
 After making modifications as instructed above, click on the ![](images/makeandprogram.png)  icon to build the code, program the SAM E70 microcontroller and then run it.
 
+Plug a flash drive containing the file "HelloWorld.wav" into the TARGET_USB (J200) socket of the E70 Xplained Ultra board.
+
 If you have a pair of headphones connected to the WM8904 module's HP OUT jack, you should hear “Hello World” repeating.
 
 **Discussion**
@@ -608,7 +610,12 @@ This app used double buffering in order to load up output data to deliver to the
 
 In the above project, we create an app to decode a WAV file.  Even though the WAV file is raw PCM data, the same technique will apply for most all audio decoding.
 
-In order to use a WAV file for this project, you can either create your own unique file, convert a file from another format, or download one from the internet.  We will go through the steps on creating a WAV file on the PC and then use it as.
+In order to use a WAV file for this project, you can either create your own unique file, convert a file from another format, or download one from the internet.
+
+
+One way to create it would be to use the audio_enc application the [audio repo](https://github.com/Microchip-MPLAB-Harmony/audio/tree/master/apps).
+
+As an alternative, in this appendix we will go through the steps on creating a WAV file on a PC and then using it as is.
   
 **Tools**
 
@@ -688,4 +695,6 @@ Now that the recording is done, use these steps to export the WAV file.
 **Discussion**
 
 By following the steps above, you would have created a WAV file that is playable by many apps on your PC as well.  There are many options that the WAV file could have been configured with, e.g. bit depths, sample rates, number of channels, etc.  If you are having trouble creating your file, refer to help in [Audacity](https://sourceforge.net/projects/audacity/).
+
+Copy the file from the PC to a flash drive, and then insert the flash drive into the TARGET_USB (J200) socket of the E70 Xplained Ultra board. 
 
