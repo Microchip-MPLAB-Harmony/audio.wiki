@@ -4,7 +4,7 @@ This Wiki provides a user a quick start guide for building their first audio dec
 
 ## Creating Your First Audio Decoder Application from Scratch
 
-###Description
+### Description
 
 This tutorial provides information on how to create an audio decoder project using  [MPLAB Harmony 3](https://www.microchip.com/mplab/mplab-harmony) and the
 [SAM E70 Xplained Ultra board](https://www.microchip.com/developmenttools/ProductDetails/DM320113).  It starts with a blank MPLAB® project and finishes with an audio decoder capable of playback of a WAV encoded file located on a USB flash drive.
@@ -602,7 +602,7 @@ The application starts off by calling `SYS_Initialize` in the file initializatio
 After initialization, control passes into the routine `SYS_Tasks` in tasks.c, which is just a tight while loop calling either the task routine for the code (e.g. `DRV_WM8904_Tasks`) or the one for the application (`APP_Tasks`). Both are implemented as state machines.
 This app used double buffering in order to load up output data to deliver to the codec.  This is ping-pong buffer case is a better model to start with in most cases. If one cannot guarantee how fast audio might be arriving, such as when it comes in via USB from a PC, then sometimes it is necessary to have even more buffers arranged in a circular fashion, with a pointer to the buffer being filled, and another to the buffer being output.
 
-##Appendix: Creating a WAV file
+## Appendix: Creating a WAV file
 
 **Introduction**
 
